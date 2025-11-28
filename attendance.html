@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điểm danh</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h2 class="logo">logo</h2>
+    <nav class="navigation">
+        <a href="attendance.html">Điểm danh</a>
+        <a href="history.html">Lịch sử</a>
+        <button class="btnlogin-popup" onclick="location.href='login.html'">Đăng xuất</button>
+    </nav>
+</header>
+
+<div class="camera-wrapper">
+    <h2>Điểm danh bằng khuôn mặt</h2>
+
+    <div class="camera-box">
+        <video id="video" autoplay></video>
+    </div>
+
+    <button class="btn check-btn" onclick="fakeCheck()">
+        Điểm danh ngay
+    </button>
+
+    <p class="status-text" id="statusText">Chưa điểm danh hôm nay</p>
+</div>
+
+<script>
+    // Mở camera
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => { document.getElementById("video").srcObject = stream; });
+
+    // Demo tạm (chưa AI)
+    function fakeCheck() {
+        document.getElementById("statusText").innerText =
+            "✔ Đã điểm danh lúc " + new Date().toLocaleTimeString();
+        document.getElementById("statusText").style.color = "#007bff";
+    }
+</script>
+
+</body>
+</html>
